@@ -1,191 +1,170 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Tayeb Eyaser Niloy’s academic portfolio in hypersonic aerodynamics, computational fluid dynamics and UAV aeroacoustics.">
-<title>Tayeb Eyaser Niloy | Aerospace Research Portfolio</title>
-<style>
-:root{color-scheme:dark;--bg:#090e15;--card:#101822;--line:#29394a;--ink:#edf4fc;--muted:#afbdcc;--ice:#81dff1;--max:1160px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Segoe UI',system-ui,sans-serif}a{color:var(--ice);text-underline-offset:.25em}a:hover{color:white}button,input,summary{cursor:pointer}button{font:inherit}img{max-width:100%}h1,h2,h3,p,figure,dl{margin:0}h1,h2,h3{line-height:1.1}p+p{margin-top:.75rem}p,li,dd{color:var(--muted)}:focus-visible{outline:2px solid var(--ice);outline-offset:5px}.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}.skip{position:fixed;z-index:10;top:-100px;background:var(--bg);padding:.5rem}.skip:focus{top:4px}.top{position:sticky;top:0;z-index:5;background:#090e15f2;border-bottom:1px solid var(--line)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{color:var(--ink);font-weight:800;letter-spacing:.14em;text-decoration:none}.brand span{color:var(--ice)}.links{display:flex;align-items:center;gap:24px}.links a{color:var(--ink);text-decoration:none;font-size:.92rem}.links a:hover{color:var(--ice)}.nav button.menu{display:none}.button{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1rem;border:1px solid var(--line);border-radius:5px;color:var(--ink);text-decoration:none;background:#101822}.button.primary{background:var(--ice);border-color:var(--ice);color:#09131b;font-weight:750}.button:hover,.menu:hover{border-color:var(--ice)}
-.hero{overflow:hidden;position:relative;isolation:isolate;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 84% 55%,#172e46 0%,#0a111b 47%,#090e15 78%)}#stars{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.hero-grid{min-height:500px;padding-block:62px 55px;display:grid;align-items:center}.eyebrow,.meta,.status{font:600 .76rem/1.45 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ice)}h1{font-size:clamp(3.05rem,7vw,6.7rem);letter-spacing:-.075em;line-height:.94;margin:.24em 0 .23em}h1 span{display:inline;color:var(--ice)}.lead{font-size:clamp(1.12rem,2vw,1.35rem);max-width:54ch}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}.metrics div{display:flex;flex-direction:column;padding:18px 16px;border-left:1px solid var(--line)}.metrics div:first-child{border-left:0;padding-left:0}.metrics dt{color:var(--muted);font-size:.85rem}.metrics dd{order:-1;margin:0;color:var(--ink);font-size:clamp(1.2rem,3vw,1.8rem);font-weight:750}
-section.content{padding-block:76px;border-bottom:1px solid var(--line)}h2{font-size:clamp(2.1rem,4.8vw,3.65rem);letter-spacing:-.047em;margin:.2em 0 .55em}h3{font-size:1.28rem;letter-spacing:-.015em;margin:.35rem 0 .55rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card,.lab{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:clamp(16px,3vw,28px);min-width:0}.stack{display:grid;gap:14px}.wide{grid-column:1/-1}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{border:1px solid var(--line);padding:4px 10px;border-radius:50px;color:var(--ink);font-size:.86rem}.profile{display:flex;gap:18px;align-items:center}.avatar{width:70px;aspect-ratio:1;flex:none;display:grid;place-items:center;background:#15263a;color:var(--ice);border:1px solid #486478;border-radius:50%;font:700 1.1rem Consolas,monospace}.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.avatar img[hidden]{display:none}.method{padding-left:1.2rem}.method li{margin-bottom:.48rem}.callout{border-left:2px solid var(--ice);padding-left:15px;margin-top:17px}.callout strong{color:var(--ink)}.status{display:inline-block;border:1px solid currentColor;padding:3px 7px;border-radius:4px;margin-bottom:7px}.pending{color:#f0cd91}.draft{color:#cbb9f2}.lab{margin-top:18px}.lab figure{margin-block:12px}.chart{display:block;width:100%;background:#0b121c;border-radius:5px}.lab label{display:block;font-weight:700}.lab input{display:block;width:100%;accent-color:var(--ice);min-height:36px}.lab output{color:var(--ice);font-weight:750}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.toggles button{padding:.45rem .7rem;border:1px solid var(--line);border-radius:5px;background:#0b121c;color:var(--ink)}.toggles button[aria-pressed=true]{border-color:var(--ice);color:var(--ice)}.chart-note{font-size:.88rem;margin-top:.5rem}.chart text{font-family:Consolas,monospace}.references{padding-left:1.25rem;margin-bottom:0}.references li+li{margin-top:.35rem}details{border-top:1px solid var(--line);padding:.68rem 0}summary{color:var(--ink);font-weight:650}details p{margin-top:.5rem}.contact a{overflow-wrap:anywhere}footer{padding:24px 0 36px;color:var(--muted);font-size:.88rem}footer .wrap{display:flex;justify-content:space-between;gap:12px}
-@media(max-width:820px){.hero-grid{min-height:0;grid-template-columns:1fr;padding-block:55px 28px;gap:30px}.nav button.menu{display:inline-flex}.links{display:block;position:absolute;top:100%;left:0;right:0;background:#101822;border-bottom:1px solid var(--line);padding:8px 24px}.links a{display:block;padding:10px 0}.links[data-open=false]{display:none}}
-@media(max-width:640px){.wrap{width:calc(100% - 32px)}.grid{grid-template-columns:1fr}section.content{padding-block:51px}.metrics div{padding:13px 8px}.metrics dt{font-size:.72rem}.profile{align-items:flex-start}.avatar{width:54px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-<noscript><style>@media(max-width:820px){.nav{flex-wrap:wrap;padding-block:12px}.menu{display:none}.links[data-open=false]{display:flex;position:static;flex-wrap:wrap;padding:0;gap:0 16px;border:0;background:none}}</style></noscript>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><nav class="wrap nav" aria-label="Main navigation">
-<a class="brand" href="#main"><span>◆</span> TEN</a>
-<button class="menu button" type="button" aria-controls="nav-links" aria-expanded="false">Menu</button>
-<div class="links" id="nav-links" data-open="false"><a href="#research">Research</a><a href="#explore">Visualizations</a><a href="#publications">Publications</a><a href="#background">Background</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
-<a class="button" href="Tayeb_Eyaser_Niloy_CV.pdf" download>CV ↓</a>
-</nav></header>
-<main id="main">
-<section class="hero" aria-labelledby="name"><canvas id="stars" aria-hidden="true"></canvas><div class="wrap">
-<div class="hero-grid"><div>
-<p class="eyebrow">Hypersonics / CFD / Aeroacoustics</p>
-<h1 id="name">Tayeb Eyaser <span>Niloy</span></h1>
-<p class="lead">Mechatronics graduate researcher at KUET exploring how shocks, boundary layers, and flow control shape high-speed flight.</p>
-<div class="actions"><a class="button primary" href="#research">Explore research <span aria-hidden="true">&nbsp;↘</span></a><a class="button" href="#contact">Get in touch</a></div>
-</div>
-</div>
-<dl class="metrics"><div><dt>Thesis flow regime</dt><dd>Mach 6</dd></div><div><dt>Current M.Sc. GPA</dt><dd>3.80 / 4.00</dd></div><div><dt>Undergraduate class rank</dt><dd>3rd</dd></div></dl>
-</div></section>
-<section class="content" id="research"><div class="wrap">
-<p class="eyebrow">Research</p><h2>High-speed flow and aeroacoustics</h2>
-<div class="grid">
-<article class="card wide profile"><div class="avatar" aria-hidden="true"><span>TEN</span><img hidden alt=""></div><div><h3>Research interests</h3><p>Spaceflight and the SR-71 Blackbird inspire my interest in high-speed flight.</p><div class="chips"><span class="chip">Hypersonic aerodynamics</span><span class="chip">Computational fluid dynamics</span><span class="chip">Shock–boundary-layer interactions</span><span class="chip">Experimental fluid dynamics</span></div></div></article>
-<article class="card wide"><p class="meta">M.Sc. thesis · In progress · KUET</p><h3>Hypersonic flow control at Mach 6</h3><p>Mitigation of Hypersonic Shock–Boundary Layer Interaction Using Micro-Jet Injection and Physics-Informed Neural Networks. Supervisor Dr. Md. Ashraful Islam.</p>
-<div class="grid" style="margin-top:16px">
-<div><h3>Methodology</h3><ol class="method"><li>Use computational fluid dynamics (CFD) to study steady and pulsed micro-jet injection over Mach 6 ramps.</li><li>Track separation length, total-pressure recovery, and wall heat flux to assess the flow response.</li><li>Develop a physics-informed neural network (PINN) surrogate using CFD and sparse probe data. Validation against published experiments is planned.</li></ol></div>
-<div><h3>Preliminary observations</h3><p>In steady-injection CFD, ramp wall pressure fell from 837 to approximately 772 Pa, and reattachment shifted approximately 38 mm downstream. The PINN improved wall-pressure reconstruction and missed the CFD-predicted reattachment location.</p><p class="callout"><strong>Limits.</strong> These are preliminary numerical observations. A downstream shift alone cannot establish a change in separation length. The CV reports no quantified heat-flux or pressure-recovery benefit, uncertainty estimates, or completed experimental validation.</p></div>
-</div></article>
-<article class="card wide"><p class="meta">Undergraduate thesis · Feb 2023 – Feb 2024 · KUET</p><h3>Development of Low Tonal Noise Propeller for Autonomous Delivery Drone</h3><p>Designed an unevenly spaced, counterweighted propeller to reduce tonal noise. Compared ANSYS predictions with frequency spectra from acoustic measurements and implemented autonomous navigation using a commercial flight controller. Supervisor Dr. Md. Helal-An-Nahiyan.</p></article>
-</div></div></section>
-<section class="content" id="explore"><div class="wrap">
-<p class="eyebrow">Interactive visualizations</p><h2>Explore the flow physics</h2>
-<p>These illustrations explain the concepts using simplified diagrams and synthetic values.</p>
-<div class="grid">
-<article class="lab"><h3>Mach number explorer</h3><p>Move the slider to explore the flow regime and the narrowing Mach cone for supersonic motion.</p>
-<figure><svg class="chart" viewBox="0 0 420 150" role="img" aria-labelledby="mach-title"><title id="mach-title">Illustrative Mach cone</title><path d="M20 75H400" stroke="#415166" stroke-dasharray="5 6"/><path id="cone" d="M52 38L278 75L52 112" stroke="#81dff1" stroke-width="2" fill="none"/><path d="M300 75l-27-8v16Z" fill="#e4eef9"/></svg></figure>
-<label for="mach">Mach number <output id="mach-out" for="mach" aria-live="polite">6.0 · Hypersonic</output></label><input id="mach" type="range" min=".2" max="8" step=".1" value="6"><div class="ticks"><span>Mach 0.2</span><span>Mach 8</span></div><p class="chart-note" id="angle">Ideal Mach angle ≈ 9.6°. The cone is a geometric illustration.</p></article>
-<article class="lab"><h3>Wall-pressure reconstruction</h3><p>Compare stylized pressure traces and see how a reconstruction can miss the reattachment marker.</p>
-<figure><svg class="chart" viewBox="0 0 420 150" role="img" aria-labelledby="pressure-title"><title id="pressure-title">Synthetic normalized pressure versus normalized downstream distance</title>
-<path d="M30 20V120H403m-373-35h370m-370-35h370" fill="none" stroke="#35465a"/><text x="36" y="17" fill="#afbdcc" font-size="12">Normalized pressure</text><text x="247" y="138" fill="#afbdcc" font-size="12">Downstream distance →</text>
-<path d="M32 105C90 105 102 105 143 91S197 40 251 40 325 45 395 45" id="ref-line" fill="none" stroke="#81dff1" stroke-width="3"/><path d="M32 106C104 108 138 103 170 90S222 49 275 47 340 44 395 45" id="model-line" fill="none" stroke="#f0cd91" stroke-width="3" stroke-dasharray="7 5" style="display:none"/><path id="marker" d="M231 27V120" stroke="#aebdca" stroke-dasharray="3 4"/></svg></figure>
-<div class="toggles" aria-label="Pressure curves"><button type="button" aria-pressed="true" data-mode="reference">Reference trace</button><button type="button" aria-pressed="false" data-mode="overlay">Show reconstruction</button></div>
-<p class="chart-note" id="curve-note" aria-live="polite">Cyan shows the synthetic reference. The vertical line marks illustrative reference reattachment.</p></article>
-</div></div></section>
-<section class="content" id="publications"><div class="wrap"><p class="eyebrow">Publications and manuscripts</p><h2>Research writing</h2><div class="stack">
-<article class="card"><span class="status">Accepted conference paper</span><h3>Physics-Informed Reconstruction of Wall Pressure and Reattachment in Mach 6 Flow Simulation with Slot Injection</h3><p>Tayeb Eyaser Niloy and Md. Ashraful Islam. Accepted for presentation and publication at IEOM Bangladesh 2026, Dhaka, Bangladesh.</p></article>
-<article class="card"><span class="status pending">Submitted manuscript</span><h3>Design and Implementation of a Low-Cost Microcontroller-Based UAV with Integrated Payload Release Mechanism</h3><p>Tayeb Eyaser Niloy and Dr. Asief Javed. Submitted to ICEEICT 2027.</p></article>
-<article class="card"><span class="status draft">Manuscript in preparation</span><h3>Tonal Noise Mitigation in Multirotor UAVs Using Unevenly Spaced Counterweighted Propellers: A Combined Experimental and Numerical Study</h3><p>Tayeb Eyaser Niloy, Dr. Md. Helal-An-Nahiyan, and Dr. Md. Ashraful Islam.</p></article>
-</div></div></section>
-<section class="content" id="background"><div class="wrap"><p class="eyebrow">Academic background</p><h2>Education, teaching and leadership</h2><div class="grid">
-<article class="card"><p class="meta">KUET · Khulna, Bangladesh</p><h3>Mechatronics Engineering</h3>
-<details open><summary>M.Sc. · Jul 2024 – Present</summary><p>Current GPA 3.80/4.00. Coursework includes Systems Engineering, Data Science and Big Data Analysis, Modern Control Systems, and Advanced Vibration Analysis and Control.</p></details>
-<details><summary>B.Sc. · Nov 2018 – Mar 2024</summary><p>CGPA 3.69/4.00, 3rd in class. Coursework includes Engineering Mechanics, Thermodynamics and Heat Transfer, Fluid Mechanics and Machinery, Solid Mechanics and Machine Design, Numerical Analysis and Statistics, CAD Practice, and Robotics.</p></details>
-<details><summary>Earlier education</summary><p>Higher Secondary Certificate and Secondary School Certificate, Science Group, Sristy College of Tangail. GPA 5.00/5.00 for each certificate.</p></details></article>
-<article class="card"><p class="meta">KUET · Oct 2024 – Oct 2025</p><h3>Part-time teacher</h3><p>Taught Human–Robot Interaction, administered tests and quizzes, wrote the final exam, graded exams, and compiled course results.</p><p>Led Robotics and Sensors and Instrumentation labs, administered lab assessments, supervised and graded group projects, and compiled lab results.</p></article>
-<article class="card"><p class="meta">KUET · Mar 2020 – Dec 2023</p><h3>Mars Rover Team Durbar</h3><p>Advanced from junior member to mechanical subteam co-lead. Designed and prototyped rover components and led junior members on wheel development and the onboard science lab, including its auger and compartments for life-detection experiments.</p></article>
-<article class="card"><h3>Club leadership</h3><p>Advanced from Assistant Treasurer to Vice-President of the Cyber Gaming Club of KUET (CYBORG), Jan 2021 – Mar 2024.</p><p>Founding President of Sristy College of Tangail Science Club, Mar 2017 – Feb 2019.</p></article>
-</div></div></section>
-<section class="content" id="projects"><div class="wrap"><p class="eyebrow">Engineering</p><h2>Projects and technical skills</h2><div class="grid">
-<article class="card"><h3>Selected projects</h3>
-<details open><summary>Custom Arduino quadcopter · Dec 2022</summary><p>Built a flight controller with an Arduino Uno and MPU-6050 accelerometer and gyroscope, and implemented altitude hold on a custom quadcopter.</p></details>
-<details><summary>CardioCare wearable prototype · Oct 2022</summary><p>Built a NodeMCU wearable that collected ECG data with an AD8232 sensor and used a custom deep-learning model for heart attack prediction.</p></details>
-<details><summary>Myoelectric prosthetic hand · Aug 2023</summary><p>Built a servo-actuated prosthetic hand controlled by muscle signals measured with a MyoWare 2.0 sensor.</p></details>
-<details><summary>Earlier embedded systems projects</summary><p>Built an automated conveyor with an ATmega32A and IR sensing (Dec 2021), an Arduino keypad vault with a solenoid lock (Mar 2021), and a temperature- and humidity-sensing home automation system (Jun 2019).</p></details></article>
-<article class="card"><h3>Technical skills</h3>
-<ul class="references"><li><strong>CFD and visualization</strong> · ANSYS Fluent, SU2, ParaView</li><li><strong>Programming and machine learning</strong> · Python, MATLAB, C, PyTorch</li><li><strong>Computing</strong> · Linux, Git, Bash</li><li><strong>CAD and prototyping</strong> · SolidWorks, Proteus, Arduino, PCB design and etching, 3D printing, laser cutting, 3D rendering</li><li><strong>Certification</strong> · Certified SolidWorks Professional (CSWP) and Associate (CSWA), 2020</li></ul></article>
-<article class="card wide"><h3>Awards and scholarships</h3><ul class="references"><li>KUET Dean’s List Award, final undergraduate year (forthcoming).</li><li>KUET Technical Scholarship throughout undergraduate study.</li><li>Anatolian Rover Challenge finalist with Team Durbar, 2022.</li><li>9th of 26 qualified teams at the International Planetary Aerial Systems Challenge with Team Durbar, 2021.</li><li>10th of 28 qualified teams at the Indian Rover Design Challenge with Team Durbar, 2020.</li><li>SSC, JSC, and PSC scholarships, 2017, 2015, and 2011 respectively.</li></ul>
-<details style="margin-top:14px"><summary>Additional competition results</summary><ul class="references"><li>First runner-up, C Programming Contest (IEM Robotics &amp; CAD Club, KUET) and BizBash Case Study (KUET Career Club), 2019.</li><li>4th and 7th in Divisional Science Olympiads, 2018 and 2017 respectively.</li><li>1st, Science &amp; ICT Fair, Sristy Education Family, 2018.</li><li>First runner-up, poster presentation, MIST Robolution, 2017.</li></ul></details></article>
-</div></div></section>
-<section class="content contact" id="contact"><div class="wrap"><p class="eyebrow">Contact</p><h2>Let’s talk research</h2><p>Open to research collaborations and academic discussions.</p><div class="actions"><a class="button primary" href="mailto:tayeb.eyaser.niloy.10@gmail.com">Email Tayeb</a><a class="button" href="https://www.linkedin.com/in/tayeb-eyaser-niloy">LinkedIn</a><a class="button" href="Tayeb_Eyaser_Niloy_CV.pdf" download>Download CV ↓</a></div></div></section>
-</main>
-<footer><div class="wrap"><span>Tayeb Eyaser Niloy · Academic portfolio</span><a href="#main">Back to top ↑</a></div></footer>
-<script>
-const menu = document.querySelector('.menu');
-const links = document.querySelector('#nav-links');
-function setMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  links.dataset.open = String(open);
-}
-menu.addEventListener('click', () => setMenu(links.dataset.open === 'false'));
-links.addEventListener('click', event => {
-  if (event.target.closest('a')) {
-    const target = document.querySelector(event.target.getAttribute('href'));
-    setMenu(false);
-    if (menu.offsetWidth && target) {
-      target.tabIndex = -1;
-      target.focus({preventScroll: true});
+/* Match the CV filename in the GitHub repository. */
+const githubCv = 'TayebEyaserNiloy_CV_Aerospace_Fall27.pdf';
+
+document.querySelectorAll('a[href$="_CV.pdf"], a[href$="_Fall27.pdf"]')
+  .forEach(link => {
+    link.setAttribute('href', githubCv);
+  });
+
+/* Add styles for the expandable research cards. */
+const researchStyles = document.createElement('style');
+researchStyles.textContent = `
+  .research-interest-grid {
+    margin-top: 18px;
+    align-items: start;
+  }
+
+  .research-interest-grid details {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg);
+    transition: border-color .2s, background .2s;
+  }
+
+  .research-interest-grid details:hover,
+  .research-interest-grid details[open] {
+    border-color: var(--ice);
+    background: #142231;
+  }
+
+  .research-interest-grid summary {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    list-style: none;
+  }
+
+  .research-interest-grid summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .research-interest-grid summary::after {
+    content: "+";
+    margin-left: auto;
+    color: var(--ice);
+  }
+
+  .research-interest-grid details[open] summary::after {
+    content: "−";
+  }
+
+  .research-interest-grid .topic-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2rem;
+    height: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ice);
+  }
+
+  .research-interest-grid details a {
+    display: inline-block;
+    margin-top: .6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .research-interest-grid details {
+      transition: none;
     }
   }
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && links.dataset.open === 'true') {
-    setMenu(false);
-    menu.focus();
-  }
-});
-matchMedia('(max-width: 820px)').addEventListener('change', () => setMenu(false));
+`;
+document.head.append(researchStyles);
 
-const photo = document.querySelector('.avatar img');
-photo.addEventListener('load', () => {
-  photo.hidden = false;
-  photo.previousElementSibling.hidden = true;
-});
-photo.src = 'Niloy Image.jpeg';
+/* Replace the portrait and interest tags with expandable cards. */
+const researchSection = document.querySelector('#research');
+const interestPanel = researchSection?.querySelector('.profile');
 
-const mach = document.querySelector('#mach');
-const machOutput = document.querySelector('#mach-out');
-const cone = document.querySelector('#cone');
-const angleText = document.querySelector('#angle');
-function updateMach() {
-  const value = mach.valueAsNumber;
-  const regime = value < .8 ? 'Subsonic' : value <= 1.2 ? 'Transonic' : value < 5 ? 'Supersonic' : 'Hypersonic';
-  machOutput.value = value.toFixed(1) + ' · ' + regime;
-  cone.style.display = value > 1 ? '' : 'none';
-  if (value <= 1) {
-    angleText.textContent = 'A Mach cone forms once the speed exceeds Mach 1.';
-    return;
-  }
-  const angle = Math.asin(1 / value);
-  const run = Math.min(226, 65 / Math.tan(angle));
-  const rise = run * Math.tan(angle);
-  cone.setAttribute('d', 'M' + (278 - run) + ' ' + (75 - rise) + 'L278 75L' + (278 - run) + ' ' + (75 + rise));
-  angleText.textContent = 'Ideal Mach angle ≈ ' + (angle * 180 / Math.PI).toFixed(1) + '°. The cone is a geometric illustration.';
-}
-mach.addEventListener('input', updateMach);
-updateMach();
+if (interestPanel) {
+  interestPanel.classList.remove('profile');
+  interestPanel.innerHTML = `
+    <h3>Research interests</h3>
+    <p>Spaceflight and the SR-71 Blackbird inspire my interest in high-speed flight.</p>
 
-const selectors = [...document.querySelectorAll('[data-mode]')];
-selectors.forEach(button => button.addEventListener('click', () => {
-  const overlay = button.dataset.mode === 'overlay';
-  selectors.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-  document.querySelector('#model-line').style.display = overlay ? '' : 'none';
-  document.querySelector('#curve-note').textContent = overlay
-    ? 'The dashed amber curve approaches the reference pressure while its rise is displaced from the marked reference location. Both curves are synthetic.'
-    : 'Cyan shows the synthetic reference. The vertical line marks illustrative reference reattachment.';
-}));
+    <div class="grid research-interest-grid">
+      <details name="research-interest" open>
+        <summary>
+          <span class="topic-icon" aria-hidden="true">➤</span>
+          Hypersonic aerodynamics
+        </summary>
+        <p>My M.Sc. thesis investigates how steady and pulsed micro-jet
+          injection affects flow over a Mach 6 ramp.</p>
+        <a href="#thesis-brief">Read the Mach 6 thesis brief ↓</a>
+      </details>
 
-const canvas = document.querySelector('#stars');
-const context = canvas.getContext('2d');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const stars = Array.from({length: 100}, () => ({
-  x: Math.random(), y: Math.random(), size: .35 + Math.random() * 1.05, phase: Math.random() * 6.28
-}));
-let width, height, frame;
-function sizeStars() {
-  width = canvas.clientWidth;
-  height = canvas.clientHeight;
-  const scale = Math.min(devicePixelRatio, 2);
-  canvas.width = width * scale;
-  canvas.height = height * scale;
-  context.setTransform(scale, 0, 0, scale, 0, 0);
-  refreshStars();
+      <details name="research-interest">
+        <summary>
+          <span class="topic-icon" aria-hidden="true">▦</span>
+          Computational fluid dynamics
+        </summary>
+        <p>Compare a synthetic wall-pressure trace with an illustrative
+          reconstruction and explore how the flow regime changes with Mach number.</p>
+        <a href="#explore">Try the visualizations ↓</a>
+      </details>
+
+      <details name="research-interest">
+        <summary>
+          <span class="topic-icon" aria-hidden="true">∿</span>
+          Shock–boundary-layer interactions
+        </summary>
+        <p>My thesis tracks separation length, total-pressure recovery,
+          and wall heat flux to assess the flow response.</p>
+        <a href="#thesis-methodology">Read the methodology ↓</a>
+      </details>
+
+      <details name="research-interest">
+        <summary>
+          <span class="topic-icon" aria-hidden="true">◉</span>
+          Experimental fluid dynamics
+        </summary>
+        <p>In my UAV propeller thesis, I compared ANSYS predictions
+          with frequency spectra from acoustic measurements.</p>
+        <a href="#uav-thesis">Explore the UAV thesis ↓</a>
+      </details>
+    </div>
+  `;
+
+  const thesisCards = researchSection.querySelectorAll('article');
+  if (thesisCards[1]) thesisCards[1].id = 'thesis-methodology';
+  if (thesisCards[2]) thesisCards[2].id = 'uav-thesis';
 }
-function paintStars(time) {
-  context.clearRect(0, 0, width, height);
-  for (const star of stars) {
-    context.fillStyle = 'rgba(165,210,241,' + (.25 + .16 * Math.sin(star.phase + time / 3100)) + ')';
-    context.beginPath();
-    context.arc(star.x * width, star.y * height, star.size, 0, Math.PI * 2);
-    context.fill();
-  }
-  if (!reduced.matches && !document.hidden) frame = requestAnimationFrame(paintStars);
+
+/* Insert the thesis brief between the homepage and the research section. */
+if (researchSection && !document.querySelector('#thesis-brief')) {
+  researchSection.insertAdjacentHTML('beforebegin', `
+    <section class="content" id="thesis-brief" aria-labelledby="thesis-brief-title">
+      <div class="wrap">
+        <p class="eyebrow">M.Sc. thesis · In progress</p>
+        <h2 id="thesis-brief-title">Can micro-jets control separated flow at Mach 6?</h2>
+        <p>At KUET, I’m investigating how steady and pulsed micro-jet
+          injection affects flow separation, total-pressure recovery,
+          and wall heat flux over a hypersonic ramp.</p>
+
+        <div class="grid research-interest-grid">
+          <article class="card">
+            <p class="meta">Preliminary CFD · Steady injection</p>
+            <h3>837 Pa → approximately 772 Pa</h3>
+            <p>Ramp wall pressure fell and predicted reattachment shifted
+              about 38 mm downstream. Determining whether the separated
+              region grew or shrank also requires the separation location.</p>
+          </article>
+
+          <article class="card">
+            <p class="meta">Physics-informed reconstruction</p>
+            <h3>The model missed reattachment</h3>
+            <p>The physics-informed neural network improved wall-pressure
+              reconstruction and missed the reattachment location predicted
+              by CFD. Validation against published experiments is planned.</p>
+          </article>
+        </div>
+
+        <div class="actions">
+          <a class="button" href="#thesis-methodology">
+            Read the methodology and limitations ↓
+          </a>
+        </div>
+      </div>
+    </section>
+  `);
 }
-function refreshStars() {
-  cancelAnimationFrame(frame);
-  paintStars(0);
-}
-new ResizeObserver(sizeStars).observe(canvas);
-reduced.addEventListener('change', refreshStars);
-document.addEventListener('visibilitychange', refreshStars);
-</script>
-</body>
-</html>

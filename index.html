@@ -417,7 +417,147 @@
         </div>
       </div>
     </section>
+<section class="section" id="flow-lab" aria-labelledby="flow-lab-title">
+  <div class="wrap">
+    <p class="eyebrow">Interactive research diagrams</p>
+    <h2 id="flow-lab-title">From shock waves to sound spectra</h2>
+    <p>These diagrams explain the physics using schematic shapes and synthetic values.</p>
 
+    <div class="grid spaced">
+      <article class="card" aria-labelledby="sbli-title">
+        <h3 id="sbli-title">Anatomy of a shock–boundary-layer interaction</h3>
+        <p>Select a feature to see where it appears in this simplified ramp-flow sketch.</p>
+
+        <figure>
+          <svg class="chart" viewBox="0 0 440 215"
+               role="img" aria-labelledby="sbli-diagram-title sbli-diagram-desc">
+            <title id="sbli-diagram-title">Schematic flow over a compression ramp</title>
+            <desc id="sbli-diagram-desc">Flow moves from left to right. An oblique shock extends upstream from the ramp region. A shaded separation pocket sits just above the wall, and a dot marks reattachment downstream.</desc>
+
+            <path d="M20 169H234L418 113V203H20Z" fill="#172738"/>
+            <path d="M20 169H234L418 113" fill="none" stroke="#a6b9ce" stroke-width="2"/>
+            <path d="M42 76H126M118 70L126 76L118 82"
+                  fill="none" stroke="#b5c4d4" stroke-width="2"/>
+            <text x="42" y="62" fill="#b5c4d4" font-size="13">Flow direction</text>
+            <path d="M30 158C95 154 136 149 171 145"
+                  fill="none" stroke="#b5c4d4" stroke-dasharray="5 4"/>
+
+            <g data-flow-feature="shock">
+              <path d="M218 143L149 31" fill="none" stroke="#89e1ef" stroke-width="3"/>
+              <text x="164" y="29" fill="#89e1ef" font-size="13">Shock</text>
+            </g>
+
+            <g data-flow-feature="separation" opacity=".35">
+              <path d="M161 169C200 127 241 134 286 153L234 169Z"
+                    fill="#f3cb8f" fill-opacity=".25" stroke="#f3cb8f" stroke-width="2"/>
+              <text x="107" y="195" fill="#f3cb8f" font-size="13">Separation pocket</text>
+            </g>
+
+            <g data-flow-feature="reattachment" opacity=".35">
+              <path d="M286 153L305 177H324" fill="none" stroke="#d7bef7" stroke-width="2"/>
+              <circle cx="286" cy="153" r="5" fill="#d7bef7"/>
+              <text x="305" y="195" fill="#d7bef7" font-size="13">Reattachment</text>
+            </g>
+          </svg>
+        </figure>
+
+        <div class="control-row" role="group" aria-label="Select a flow feature">
+          <button type="button" data-flow-choice="shock" aria-pressed="true">Shock</button>
+          <button type="button" data-flow-choice="separation" aria-pressed="false">Separation</button>
+          <button type="button" data-flow-choice="reattachment" aria-pressed="false">Reattachment</button>
+        </div>
+        <p class="chart-note" id="flow-feature-note" aria-live="polite">
+          Across the shock, the flow compresses and its pressure rises.
+        </p>
+      </article>
+
+      <article class="card" aria-labelledby="spectrum-title">
+        <h3 id="spectrum-title">What does propeller tonal noise look like?</h3>
+        <p>Switch between two synthetic spectra to see how a dominant tone can stand out from broadband noise.</p>
+
+        <figure>
+          <svg class="chart" viewBox="0 0 440 215"
+               role="img" aria-labelledby="spectrum-chart-title spectrum-chart-desc">
+            <title id="spectrum-chart-title">Synthetic propeller noise spectrum</title>
+            <desc id="spectrum-chart-desc">The horizontal axis shows frequency. The vertical axis shows relative magnitude. Controls switch between a spectrum with a dominant narrow peak and a spectrum with several smaller peaks.</desc>
+
+            <path d="M35 32V174H419M35 66H419M35 102H419M35 138H419"
+                  fill="none" stroke="#394c60"/>
+            <text x="43" y="22" fill="#b5c4d4" font-size="13">Relative magnitude</text>
+            <text x="311" y="199" fill="#b5c4d4" font-size="13">Frequency →</text>
+
+            <path id="spectrum-dominant"
+                  d="M38 161L65 157L82 162L108 157L129 160L151 156L170 161L190 152L207 158L220 146L231 42L242 145L258 158L282 153L304 158L324 125L335 157L360 153L380 158L416 157"
+                  fill="none" stroke="#89e1ef" stroke-width="3" stroke-linejoin="round"/>
+            <path id="spectrum-distributed"
+                  d="M38 161L65 157L82 162L108 157L129 160L151 155L169 160L181 119L192 155L209 158L223 108L235 152L250 158L264 114L276 155L297 159L315 130L327 156L349 153L370 158L416 157"
+                  fill="none" stroke="#f3cb8f" stroke-width="3" stroke-linejoin="round" hidden/>
+          </svg>
+        </figure>
+
+        <div class="control-row" role="group" aria-label="Select an illustrative spectrum">
+          <button type="button" data-spectrum-choice="dominant" aria-pressed="true">Dominant tone</button>
+          <button type="button" data-spectrum-choice="distributed" aria-pressed="false">Distributed peaks</button>
+        </div>
+        <p class="chart-note" id="spectrum-note" aria-live="polite">
+          One narrow peak stands out above the surrounding noise. This is a synthetic spectrum.
+        </p>
+        <a href="#uav-thesis">Read about the UAV propeller thesis ↓</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const lab = document.querySelector('#flow-lab');
+    const flowButtons = lab.querySelectorAll('[data-flow-choice]');
+    const flowFeatures = lab.querySelectorAll('[data-flow-feature]');
+    const flowNote = lab.querySelector('#flow-feature-note');
+    const flowNotes = {
+      shock: 'Across the shock, the flow compresses and its pressure rises.',
+      separation: 'A sufficiently strong pressure rise can cause the near-wall flow to detach, forming a separated region.',
+      reattachment: 'Farther downstream, the separated flow can return to the wall. The distance between separation and reattachment defines the separation length.'
+    };
+
+    flowButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const selected = button.dataset.flowChoice;
+
+        flowButtons.forEach(option => {
+          option.setAttribute('aria-pressed', String(option === button));
+        });
+        flowFeatures.forEach(feature => {
+          feature.setAttribute(
+            'opacity',
+            feature.dataset.flowFeature === selected ? '1' : '.35'
+          );
+        });
+        flowNote.textContent = flowNotes[selected];
+      });
+    });
+
+    const spectrumButtons = lab.querySelectorAll('[data-spectrum-choice]');
+    const spectrumNote = lab.querySelector('#spectrum-note');
+    const dominant = lab.querySelector('#spectrum-dominant');
+    const distributed = lab.querySelector('#spectrum-distributed');
+
+    spectrumButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const showDistributed = button.dataset.spectrumChoice === 'distributed';
+
+        spectrumButtons.forEach(option => {
+          option.setAttribute('aria-pressed', String(option === button));
+        });
+        dominant.toggleAttribute('hidden', showDistributed);
+        distributed.toggleAttribute('hidden', !showDistributed);
+        spectrumNote.textContent = showDistributed
+          ? 'Several smaller peaks appear across the frequency range. This synthetic example shows a different peak pattern and does not quantify overall sound level.'
+          : 'One narrow peak stands out above the surrounding noise. This is a synthetic spectrum.';
+      });
+    });
+  })();
+</script>
     <section class="section" id="publications">
       <div class="wrap">
         <p class="eyebrow">Publications and manuscripts</p>
